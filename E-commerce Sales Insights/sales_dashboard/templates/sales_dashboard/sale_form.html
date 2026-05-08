@@ -1,0 +1,14 @@
+{% extends 'sales_dashboard/base.html' %}
+{% block content %}
+<div class="panel form-panel">
+<h1>{{ title }}</h1>
+<p>Enter real sales transaction details. The dashboard will automatically update after saving.</p>
+<form method="post" class="sales-form">
+{% csrf_token %}
+{% for field in form %}
+<div class="field"><label>{{ field.label }}</label>{{ field }}{% if field.errors %}<small class="error-text">{{ field.errors|striptags }}</small>{% endif %}</div>
+{% endfor %}
+<button type="submit">Save Sales Data</button>
+</form>
+</div>
+{% endblock %}

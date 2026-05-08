@@ -1,0 +1,29 @@
+{% extends 'sales_dashboard/base.html' %}
+{% block content %}
+<section class="hero">
+  <h1>Business Sales Analysis Dashboard</h1>
+  <p>This dashboard analyses every sales entry by revenue, quantity, category, product, city, and payment mode.</p>
+</section>
+<section class="cards">
+  <div class="card"><span>Total Sales</span><b>₹{{ total_sales|floatformat:2 }}</b></div>
+  <div class="card"><span>Total Orders</span><b>{{ total_orders }}</b></div>
+  <div class="card"><span>Total Quantity</span><b>{{ total_quantity }}</b></div>
+  <div class="card"><span>Average Order Value</span><b>₹{{ avg_order|floatformat:2 }}</b></div>
+</section>
+<section class="charts">
+  <div class="panel"><h3>Category-wise Sales</h3><canvas id="categoryChart"></canvas></div>
+  <div class="panel"><h3>Payment-wise Sales</h3><canvas id="paymentChart"></canvas></div>
+</section>
+<section class="grid-two">
+  <div class="panel"><h3>Top Products</h3>{% include 'sales_dashboard/table_summary.html' with rows=product_sales name='product_name' %}</div>
+  <div class="panel"><h3>City-wise Sales</h3>{% include 'sales_dashboard/table_summary.html' with rows=city_sales name='city' %}</div>
+</section>
+<div class="panel"><h3>Recent Sales Records</h3>{% include 'sales_dashboard/records_table.html' with records=recent_sales small=True %}</div>
+<script>
+window.categoryLabels = {{ labels_category|safe }};
+window.categoryData = {{ data_category|safe }};
+window.paymentLabels = {{ labels_payment|safe }};
+window.paymentData = {{ data_payment|safe }};
+</script>
+{% load static %}<script src="{% static 'sales_dashboard/js/dashboard.js' %}"></script>
+{% endblock %}

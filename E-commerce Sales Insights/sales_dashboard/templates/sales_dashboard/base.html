@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sales Analytics System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{% static 'sales_dashboard/css/style.css' %}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <h2>Sales Analytics System</h2>
+  <nav>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'add_sale' %}">Enter Sales</a>
+    <a href="{% url 'sales_list' %}">Sales Records</a>
+    <a href="/admin/">Admin Panel</a>
+    <form action="{% url 'logout' %}" method="post" class="logout-form">{% csrf_token %}<button>Logout</button></form>
+  </nav>
+</header>
+<main class="container">
+{% if messages %}{% for message in messages %}<div class="alert">{{ message }}</div>{% endfor %}{% endif %}
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{% extends 'sales_dashboard/base.html' %}
+{% block content %}
+<div class="panel form-panel">
+<h1>Delete Sales Record</h1>
+<p>Are you sure you want to delete order <b>{{ sale.order_id }}</b>?</p>
+<form method="post">{% csrf_token %}<button class="danger-btn">Yes, Delete</button><a class="cancel" href="{% url 'sales_list' %}">Cancel</a></form>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% load sales_extras %}
+<table>
+<thead><tr><th>Name</th><th>Orders</th><th>Quantity</th><th>Sales</th></tr></thead>
+<tbody>
+{% for row in rows %}
+<tr><td>{{ row|get_item:name }}</td><td>{{ row.orders }}</td><td>{{ row.total_quantity }}</td><td>₹{{ row.total_sales|floatformat:2 }}</td></tr>
+{% empty %}<tr><td colspan="4">No data available.</td></tr>{% endfor %}
+</tbody></table>

@@ -1,0 +1,13 @@
+<table>
+<thead>
+<tr><th>Date</th><th>Order</th><th>Customer</th><th>Product</th><th>Category</th><th>Qty</th><th>Net Sales</th>{% if not small %}<th>Action</th>{% endif %}</tr>
+</thead>
+<tbody>
+{% for sale in records %}
+<tr>
+<td>{{ sale.sale_date }}</td><td>{{ sale.order_id }}</td><td>{{ sale.customer_name }}</td><td>{{ sale.product_name }}</td><td>{{ sale.category }}</td><td>{{ sale.quantity }}</td><td>₹{{ sale.net_sales|floatformat:2 }}</td>
+{% if not small %}<td><a href="{% url 'edit_sale' sale.id %}">Edit</a> | <a class="danger" href="{% url 'delete_sale' sale.id %}">Delete</a></td>{% endif %}
+</tr>
+{% empty %}<tr><td colspan="8">No sales data entered yet.</td></tr>{% endfor %}
+</tbody>
+</table>

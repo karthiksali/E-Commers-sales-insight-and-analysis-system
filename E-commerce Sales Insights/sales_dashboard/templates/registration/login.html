@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="{% static 'sales_dashboard/css/style.css' %}">
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <h1>Admin Login</h1>
+    <p>Login to enter and analyse real-world sales data.</p>
+    {% if form.errors %}<div class="error">Invalid username or password.</div>{% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <label>Username</label>
+      {{ form.username }}
+      <label>Password</label>
+      {{ form.password }}
+      <button type="submit">Login</button>
+    </form>
+    
+  </div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{% extends 'sales_dashboard/base.html' %}
+{% block content %}
+<div class="panel">
+<h1>All Sales Records</h1>
+<form method="get" class="search"><input name="q" value="{{ q }}" placeholder="Search product, customer, category or city"><button>Search</button></form>
+{% include 'sales_dashboard/records_table.html' with records=records %}
+</div>
+{% endblock %}
